@@ -17,6 +17,10 @@ import { SITE } from "./src/config";
 export default defineConfig({
   site: SITE.website,
   trailingSlash: "ignore",
+  redirects: {
+    "/2": "/posts/2",
+    "/3": "/posts/3",
+  },
   compressHTML: true,
   integrations: [
     sitemap({

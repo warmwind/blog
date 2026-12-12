@@ -1,22 +1,16 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import Pagination from "@/components/Pagination.astro";
-import getSortedPosts from "@/utils/getSortedPosts";
+import getDefaultPosts from "@/utils/getDefaultPosts";
 import IconRss from "@/assets/icons/IconRss.svg";
 import { SITE } from "@/config";
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const posts = await getCollection(
-    "blog",
-    ({ data }) =>
-      !data.draft && (!data.postType || data.postType === "default"),
-  );
-  return paginate(getSortedPosts(posts), { pageSize: SITE.postPerPage });
+  return paginate(await getDefaultPosts(), { pageSize: SITE.postPerPage });
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
@@ -26,18 +20,14 @@ const featuredPosts = allPosts.filter(({ data }) => data.featured);
 const regularPosts = allPosts.filter(({ data }) => !data.featured);
 ---
 
-<Layout>
+<Layout title={`文章 | ${SITE.title}`}>
   <Header />
-  <main id="main-content" data-layout="index" class="app-layout">
-    {
-      page.currentPage === 1 && (
-        <section class="home-intro" aria-label="介绍">
-          <h1>保持好奇，慢慢记录。</h1>
-          <p>关于创业、管理和技术，也聊足球与电影。</p>
-        </section>
-      )
-    }
-
+  <main
+    id="main-content"
+    data-backurl={Astro.url.pathname}
+    class="app-layout pt-10"
+  >
+    <h1 class="sr-only">文章</h1>
     {
       featuredPosts.length > 0 && (
         <section
@@ -59,10 +49,7 @@ const regularPosts = allPosts.filter(({ data }) => !data.featured);
 
     {
       regularPosts.length > 0 && (
-        <section
-          id="recent-posts"
-          class:list={["pb-4", { "pt-10": page.currentPage > 1 }]}
-        >
+        <section id="recent-posts" class="pb-4">
           <h2 class="section-heading">
             文章
             <a
@@ -94,13 +81,3 @@ const regularPosts = allPosts.filter(({ data }) => !data.featured);
 
   <Footer noMarginTop={page.lastPage > 1} />
 </Layout>
-
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const indexLayout = (document.querySelector("#main-content") as HTMLElement)
-      ?.dataset?.layout;
-    if (indexLayout) {
-      sessionStorage.setItem("backUrl", "/");
-    }
-  });
-</script>

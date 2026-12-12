@@ -81,7 +81,7 @@ const nextPost =
 ---
 
 <Layout {...layoutProps}>
-  <Header />
+  <Header section={post.data.postType === "soccer" ? "/soccer" : "/posts"} />
   <BackButton />
   <main
     id="main-content"

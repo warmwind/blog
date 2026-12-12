@@ -151,7 +151,7 @@ body {
 .home-intro p,
 .page-intro p {
   font-size: 15px;
-  color: color-mix(in srgb, var(--foreground) 60%, transparent);
+  color: color-mix(in srgb, var(--foreground) 70%, transparent);
 }
 .section-heading {
   display: flex;
@@ -163,6 +163,66 @@ body {
   color: color-mix(in srgb, var(--foreground) 55%, transparent);
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border);
+}
+.section-more {
+  margin-left: auto;
+  color: color-mix(in srgb, var(--foreground) 70%, transparent);
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+.section-more:hover {
+  color: var(--accent);
+}
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 20px;
+}
+.game-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 22px 24px 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+.game-card:hover {
+  border-color: var(--accent);
+}
+.game-card h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 4px 0 6px;
+  transition: color 0.2s;
+}
+.game-card:hover h3 {
+  color: var(--accent);
+}
+.game-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--foreground) 70%, transparent);
+}
+.game-card .game-card-source {
+  margin-top: 12px;
+  font-size: 12px;
+}
+.game-card-arrow {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 18px;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+.game-card:hover .game-card .game-card-source {
+  margin-top: 12px;
+  font-size: 12px;
+}
+.game-card-arrow {
+  transform: translate(3px, -3px);
 }
 .post-row {
   display: grid;
@@ -197,33 +257,52 @@ body {
 .page-intro {
   padding: 28px 0 42px;
 }
-.project-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 28px 0;
-  border-top: 1px solid var(--border);
+.page-intro:has(+ .link-group) {
+  padding-bottom: 30px;
 }
-.project-row h2 {
-  font-size: 19px;
+.link-group + .link-group {
+  margin-top: 34px;
+}
+.link-row {
+  display: grid;
+  grid-template-columns: var(--link-name-width, 96px) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 22px;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  line-height: 28px;
+}
+.link-group-wide {
+  --link-name-width: 140px;
+}
+.link-row-name {
+  font-size: 16px;
   font-weight: 600;
-  margin: 4px 0 6px;
+  transition: color 0.2s;
 }
-.project-row p {
+.link-row-desc {
   font-size: 14px;
-  color: color-mix(in srgb, var(--foreground) 60%, transparent);
+  color: color-mix(in srgb, var(--foreground) 70%, transparent);
+  overflow-wrap: anywhere;
 }
-.project-row > span {
-  font-size: 21px;
+.link-row-desc small {
+  display: block;
+  font-size: 12px;
+  line-height: 22px;
+}
+.link-row-desc img {
+  display: block;
+  margin-block: 4px;
+}
+.link-row-arrow {
   color: var(--accent);
   transition: transform 0.2s;
 }
-a.project-row:hover > span {
-  transform: translate(3px, -3px);
-}
-a.project-row:hover h2 {
+a.link-row:hover .link-row-name {
   color: var(--accent);
+}
+a.link-row:hover .link-row-arrow {
+  transform: translate(3px, -3px);
 }
 #main-content > h1 {
   color: var(--foreground);
@@ -285,6 +364,23 @@ a.project-row:hover h2 {
   }
   .home-intro {
     padding: 32px 0 30px;
+  }
+  .game-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .link-row {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: 14px;
+  }
+  .link-group-wide .link-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 14px;
+  }
+  .link-group-wide .link-row-desc {
+    grid-column: 1;
+    grid-row: 2;
+    line-height: 24px;
   }
   .post-row {
     grid-template-columns: 1fr;

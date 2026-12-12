@@ -3,25 +3,44 @@ import Main from "@/layouts/Main.astro";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import LinkRow from "@/components/LinkRow.astro";
 import { SITE } from "@/config";
-const projects = [
+import { GAMES, MOVIE_WIKIA_URL } from "@/constants";
+
+const groups = [
   {
-    name: "片场侦探",
-    category: "游戏",
-    description: "电影之外，再来一场游戏。",
-    url: "https://go.moviewikia.com",
+    title: "产品",
+    links: [
+      {
+        name: "Movie Wikia",
+        description: "记住电影，收藏光影里的故事。",
+        url: MOVIE_WIKIA_URL,
+      },
+      {
+        name: "Lexiclip",
+        description: "记住单词，让每一次阅读都有收获。",
+        url: "https://lexiclip.com?utm_source=oscar&utm_medium=blog",
+      },
+    ],
   },
   {
-    name: "Movie Wikia",
-    category: "电影",
-    description: "记住电影，收藏光影里的故事。",
-    url: "https://moviewikia.com?utm_source=oscar&utm_medium=blog",
+    title: "游戏",
+    links: GAMES.map((game) => ({
+      name: game.name,
+      description: game.description,
+      note: game.basedOn && `改编自《${game.basedOn}》`,
+      url: game.href,
+    })),
   },
   {
-    name: "Lexiclip",
-    category: "学习",
-    description: "记住单词，让每一次阅读都有收获。",
-    url: "https://lexiclip.com?utm_source=oscar&utm_medium=blog",
+    title: "微信小程序",
+    links: [
+      {
+        name: "看图猜电影",
+        description: "凭一张画面，认出一部电影。",
+        qrCode: "/assets/img/guess_movie.png",
+      },
+    ],
   },
 ];
 ---
@@ -33,43 +52,16 @@ const projects = [
       <h1>一些想法，做成了作品。</h1>
       <p>关于学习、电影，以及一点好玩的东西。</p>
     </div>
-    <div>
-      {
-        projects.map((project) => (
-          <a
-            class="project-row"
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <>
-              <div>
-                <>
-                  <span class="eyebrow">{project.category}</span>
-                  <h2>{project.name}</h2>
-                  <p>{project.description}</p>
-                </>
-              </div>
-              <span aria-hidden="true">↗</span>
-            </>
-          </a>
-        ))
-      }
-      <div class="project-row">
-        <div>
-          <span class="eyebrow">微信小程序</span><h2>看图猜电影</h2><p>
-            凭一张画面，认出一部电影。
-          </p><img
-            src="/assets/img/guess_movie.png"
-            width="120"
-            height="120"
-            alt="微信扫描，打开看图猜电影小程序"
-            class="mt-5"
-            loading="lazy"
-          />
-        </div>
-      </div>
-    </div>
+    {
+      groups.map((group) => (
+        <section class="link-group link-group-wide">
+          <h2 class="section-heading">{group.title}</h2>
+          {group.links.map((link) => (
+            <LinkRow {...link} />
+          ))}
+        </section>
+      ))
+    }
   </Main>
   <Footer />
 </Layout>

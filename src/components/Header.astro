@@ -3,7 +3,11 @@ import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import { SITE } from "@/config";
+import { MOVIE_WIKIA_URL } from "@/constants";
 
+type Props = { section?: string };
+
+const { section } = Astro.props;
 const { pathname } = Astro.url;
 
 // Remove trailing slash from current pathname if exists
@@ -11,11 +15,16 @@ const currentPath =
   pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
 
 const isActive = (path: string) => {
+  if (section) return section === path;
+
   const currentPathArray = currentPath.split("/").filter((p) => p.trim());
   const pathArray = path.split("/").filter((p) => p.trim());
 
   return currentPath === path || currentPathArray[0] === pathArray[0];
 };
+
+const ariaCurrent = (path: string) =>
+  currentPath === path ? "page" : undefined;
 ---
 
 <a
@@ -30,31 +39,29 @@ const isActive = (path: string) => {
     >
     <nav class="site-nav" aria-label="主导航">
       <a
-        href="/"
-        class:list={{
-          "active-nav": currentPath === "/" || /^\/\d+$/.test(currentPath),
-        }}
-        aria-current={currentPath === "/" ? "page" : undefined}>文章</a
+        href="/posts"
+        class:list={{ "active-nav": isActive("/posts") }}
+        aria-current={ariaCurrent("/posts")}>文章</a
       >
       <a
-        href="/soccer"
-        class:list={{ "active-nav": isActive("/soccer") }}
-        aria-current={isActive("/soccer") ? "page" : undefined}>足球</a
-      >
-      <a
-        href="https://moviewikia.com?utm_source=oscar&utm_medium=blog"
+        href={MOVIE_WIKIA_URL}
         target="_blank"
         rel="noopener noreferrer">影视 ↗</a
       >
       <a
         href="/apps"
         class:list={{ "active-nav": isActive("/apps") }}
-        aria-current={isActive("/apps") ? "page" : undefined}>作品</a
+        aria-current={ariaCurrent("/apps")}>作品</a
+      >
+      <a
+        href="/soccer"
+        class:list={{ "active-nav": isActive("/soccer") }}
+        aria-current={ariaCurrent("/soccer")}>足球</a
       >
       <a
         href="/about"
         class:list={{ "active-nav": isActive("/about") }}
-        aria-current={isActive("/about") ? "page" : undefined}>关于</a
+        aria-current={ariaCurrent("/about")}>关于</a
       >
       <a href="/search" class="site-tool" aria-label="搜索文章"
         ><IconSearch /></a

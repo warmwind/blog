@@ -1,0 +1,49 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Card from "@/components/Card.astro";
+import GameCard from "@/components/GameCard.astro";
+import getDefaultPosts from "@/utils/getDefaultPosts";
+import { GAMES, MOVIE_WIKIA_URL } from "@/constants";
+import { SITE } from "@/config";
+
+const recentPosts = (await getDefaultPosts()).slice(0, SITE.postPerIndex);
+---
+
+<Layout>
+  <Header />
+  <main id="main-content" data-backurl="/" class="app-layout">
+    <section class="home-intro" aria-label="介绍">
+      <h1>保持好奇，慢慢记录。</h1>
+      <p>做电影小游戏，也写创业、管理和技术。</p>
+    </section>
+
+    <section id="games" class="pb-12">
+      <h2 class="section-heading">
+        游戏
+        <a
+          class="section-more"
+          href={MOVIE_WIKIA_URL}
+          target="_blank"
+          rel="noopener noreferrer">Movie Wikia ↗</a
+        >
+      </h2>
+      <ul class="game-grid">
+        {GAMES.map((game) => <GameCard {...game} />)}
+      </ul>
+    </section>
+
+    <section id="recent-posts" class="pb-4">
+      <h2 class="section-heading">
+        最近文章
+        <a class="section-more" href="/posts">全部文章 →</a>
+      </h2>
+      <ul>
+        {recentPosts.map((data) => <Card variant="h3" {...data} />)}
+      </ul>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

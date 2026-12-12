@@ -3,48 +3,64 @@ import Main from "@/layouts/Main.astro";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import LinkRow from "@/components/LinkRow.astro";
 import { SITE } from "@/config";
+
+const groups = [
+  {
+    title: "产品",
+    links: [
+      {
+        name: "金数据",
+        description: "人人可用的业务数据收集工具",
+        url: "https://jinshuju.net/?utm_source=oscar",
+      },
+      {
+        name: "浩客",
+        description: "简单好用的用户体验分析工具",
+        url: "https://howxm.com/?utm_source=oscar&utm_medium=blog",
+      },
+    ],
+  },
+  {
+    title: "账号",
+    links: [
+      {
+        name: "小红书",
+        description: "xiaohongshu.com/user/profile/54ea86b1a46e9618e67688c0",
+        url: "https://www.xiaohongshu.com/user/profile/54ea86b1a46e9618e67688c0",
+      },
+      {
+        name: "B站",
+        description: "space.bilibili.com/701372117",
+        url: "https://space.bilibili.com/701372117",
+      },
+      {
+        name: "公众号",
+        qrCode: "/assets/img/wechat.jpg",
+      },
+    ],
+  },
+];
 ---
 
 <Layout title={`关于 | ${SITE.title}`}>
   <Header />
   <Main>
-    <div class="space-y-8">
-      <div>
-        <h2 class="text-xl font-semibold">
-          <a
-            href="https://jinshuju.net/?utm_source=oscar"
-            target="_blank"
-            class="hover:text-accent"
-          >
-            金数据
-          </a>
-        </h2>
-        <p class="mt-2 opacity-80">人人可用的业务数据收集工具</p>
-      </div>
-      <div>
-        <h2 class="text-xl font-semibold">
-          <a
-            href="https://howxm.com/?utm_source=oscar&utm_medium=blog"
-            target="_blank"
-            class="hover:text-accent"
-          >
-            浩客
-          </a>
-        </h2>
-        <p class="mt-2 opacity-80">简单好用的用户体验分析工具</p>
-      </div>
-      <div>
-        <h2 class="text-xl font-semibold">公众号</h2>
-        <img
-          src="/assets/img/wechat.jpg"
-          width="250"
-          height="250"
-          alt="wechat"
-          class="mt-4"
-        />
-      </div>
+    <div class="page-intro">
+      <h1>关于我</h1>
+      <p>在做的产品，和能找到我的地方。</p>
     </div>
+    {
+      groups.map((group) => (
+        <section class="link-group">
+          <h2 class="section-heading">{group.title}</h2>
+          {group.links.map((link) => (
+            <LinkRow {...link} />
+          ))}
+        </section>
+      ))
+    }
   </Main>
   <Footer />
 </Layout>

@@ -1,0 +1,42 @@
+---
+type Props = {
+  name: string;
+  description?: string;
+  note?: string;
+  url?: string;
+  qrCode?: string;
+};
+
+const { name, description, note, url, qrCode } = Astro.props;
+
+const Row = url ? "a" : "div";
+const linkAttrs = url
+  ? { href: url, target: "_blank", rel: "noopener noreferrer" }
+  : {};
+---
+
+<Row class="link-row" {...linkAttrs}>
+  <span class="link-row-name">{name}</span>
+  <span class="link-row-desc">
+    {description}
+    {note && <small>{note}</small>}
+    {
+      qrCode && (
+        <img
+          src={qrCode}
+          width="112"
+          height="112"
+          alt={`${name}二维码`}
+          loading="lazy"
+        />
+      )
+    }
+  </span>
+  {
+    url && (
+      <span class="link-row-arrow" aria-hidden="true">
+        ↗
+      </span>
+    )
+  }
+</Row>

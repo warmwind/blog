@@ -180,6 +180,16 @@ const structuredData = {
     <!-- Load full theme logic -->
     <script src="../scripts/theme.ts"></script>
 
+    <script>
+      document.addEventListener("astro:page-load", () => {
+        const backUrl =
+          document.querySelector<HTMLElement>("#main-content")?.dataset.backurl;
+        if (backUrl) {
+          sessionStorage.setItem("backUrl", backUrl);
+        }
+      });
+    </script>
+
     <!-- Cloudflare Web Analytics (China-friendly) -->
     <!-- Replace with your actual Cloudflare beacon token after connecting to Cloudflare Pages -->
     <!-- <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_TOKEN"}'></script> -->

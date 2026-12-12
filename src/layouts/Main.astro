@@ -4,17 +4,6 @@ import { SITE } from "@/config";
 const backUrl = SITE.showBackButton ? Astro.url.pathname : "/";
 ---
 
-<main data-backUrl={backUrl} id="main-content" class="app-layout pt-8 pb-4">
+<main data-backurl={backUrl} id="main-content" class="app-layout pt-8 pb-4">
   <slot />
 </main>
-
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const mainContent: HTMLElement | null =
-      document.querySelector("#main-content");
-    const backUrl = mainContent?.dataset?.backurl;
-    if (backUrl) {
-      sessionStorage.setItem("backUrl", backUrl);
-    }
-  });
-</script>
