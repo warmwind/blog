@@ -1,0 +1,11 @@
+# allowBuilds needs pnpm 10.26+; onlyBuiltDependencies covers older pnpm 10.
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+
+overrides:
+  defu: ">=6.1.5"

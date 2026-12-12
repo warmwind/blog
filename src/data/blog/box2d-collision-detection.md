@@ -4,8 +4,6 @@ pubDatetime: 2011-06-01T00:00:00+08:00
 description: Box2D-Collision Detection
 slug: box2d-collision-detection
 ---
-[Demo](/apps.html#angry_tank)
-
 碰撞检测是物理引擎中非常重要的部分，一般分为两种：
 
 * Discrete Collision Detection: 离散碰撞检测。

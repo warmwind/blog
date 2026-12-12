@@ -1,10 +1,10 @@
 ---
-title: "! 'Inside Ruby: Eigenclass'"
+title: "Inside Ruby: Eigenclass"
 pubDatetime: 2012-02-03T00:00:00+08:00
-description: "! 'Inside Ruby: Eigenclass'"
+description: "Inside Ruby: Eigenclass"
 slug: inside-ruby-eigenclass
 ---
-在[Inside Ruby: Object Model](/2012/02/02/inside-ruby-object-model.html)中提到，object拥有method，但是method并不存在于object中，而是在class中，这样同一个class的不同实例可以共享method。
+在[Inside Ruby: Object Model](/posts/inside-ruby-object-model)中提到，object拥有method，但是method并不存在于object中，而是在class中，这样同一个class的不同实例可以共享method。
 
 我们知道在Ruby中，可以定义singleton method，这种method只针对某个特定的object定位，而其它的object则没有该方法。如下面的片段：
 

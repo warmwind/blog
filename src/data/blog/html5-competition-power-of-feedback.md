@@ -1,11 +1,9 @@
 ---
-title: "! 'HTML5大赛感 (二) : Power of Feedback'"
+title: "HTML5大赛感 (二)：Power of Feedback"
 pubDatetime: 2010-12-12T00:00:00+08:00
-description: "! 'HTML5大赛感 (二) : Power of Feedback'"
+description: "HTML5大赛感 (二)：Power of Feedback"
 slug: html5-competition-power-of-feedback
 ---
-[Demo](/apps.html#magic_grid)
-
 Feedback是一种文化，也是一种力量。
 
 文化：

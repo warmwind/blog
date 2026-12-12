@@ -12,7 +12,7 @@ import { SITE } from "@/config";
 export const getStaticPaths = (async ({ paginate }) => {
   const posts = await getCollection(
     "blog",
-    ({ data }) => !data.draft && data.postType === "soccer"
+    ({ data }) => !data.draft && data.postType === "soccer",
   );
   return paginate(getSortedPosts(posts), { pageSize: SITE.postPerPage });
 }) satisfies GetStaticPaths;
@@ -21,31 +21,26 @@ const { page } = Astro.props;
 const posts = page.data;
 ---
 
-<Layout title="足球 | Oscar's Blog">
+<Layout title={`足球 | ${SITE.title}`}>
   <Header />
   <main
     id="main-content"
     data-backurl={Astro.url.pathname}
-    class="app-layout pt-8"
+    class="app-layout"
   >
+    <div class="page-intro">
+      <h1>足球</h1>
+      <p>一个 80 后球迷记忆里的球星。</p>
+    </div>
     {
-      posts.length > 0 && (
-        <section id="soccer-posts" class="pb-4">
-          <h2 class="mb-5 text-xl font-semibold">足球</h2>
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {posts.map(data => (
-              <SoccerCard {...data} />
-            ))}
-          </div>
-        </section>
-      )
-    }
-    {
-      posts.length === 0 && (
-        <section class="pb-4">
-          <h2 class="mb-5 text-xl font-semibold">足球</h2>
-          <p class="mt-4 opacity-60">暂无文章</p>
-        </section>
+      posts.length > 0 ? (
+        <ul id="soccer-posts" class="soccer-grid">
+          {posts.map((data) => (
+            <SoccerCard {...data} />
+          ))}
+        </ul>
+      ) : (
+        <p class="opacity-60">暂无文章</p>
       )
     }
   </main>

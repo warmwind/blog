@@ -4,8 +4,6 @@ pubDatetime: 2011-06-01T00:00:00+08:00
 description: Box2D-Post Collision Detection
 slug: box2d-post-collision-detection
 ---
-[Demo](/apps.html#angry_tank)
-
 在检测到碰撞后，我们往往需要进行一些处理，比如在Angry Birds中当小鸟撞击到障碍或者击中猪后，会有碰撞的声音，破碎的效果等，这些都是在碰撞检测后进行处理的。
 
 <!-- Image not available: collison.jpg -->

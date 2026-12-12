@@ -15,8 +15,8 @@ const recentPosts = (await getDefaultPosts()).slice(0, SITE.postPerIndex);
   <Header />
   <main id="main-content" data-backurl="/" class="app-layout">
     <section class="home-intro" aria-label="介绍">
-      <h1>保持好奇，慢慢记录。</h1>
-      <p>做电影小游戏，也写创业、管理和技术。</p>
+      <h1>{SITE.headline}</h1>
+      <p>{SITE.desc}</p>
     </section>
 
     <section id="games" class="pb-12">

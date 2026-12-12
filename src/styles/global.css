@@ -257,6 +257,39 @@ body {
 .page-intro {
   padding: 28px 0 42px;
 }
+.soccer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+.soccer-card {
+  display: block;
+}
+.soccer-card-image {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--muted);
+}
+.soccer-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.soccer-card:hover .soccer-card-image img {
+  transform: scale(1.03);
+}
+.soccer-card h2 {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  transition: color 0.2s;
+}
+.soccer-card:hover h2 {
+  color: var(--accent);
+}
 .page-intro:has(+ .link-group) {
   padding-bottom: 30px;
 }
@@ -368,6 +401,10 @@ a.link-row:hover .link-row-arrow {
   .game-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+  .soccer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
   }
   .link-row {
     grid-template-columns: 64px minmax(0, 1fr) auto;
